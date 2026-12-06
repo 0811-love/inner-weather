@@ -66,9 +66,10 @@
   /* 不使用 fill-mode：动画被系统暂停或禁用时，元素仍停在正常可见状态 */
   .view.is-active { display: block; animation: rise .5s cubic-bezier(.2, .7, .3, 1); }
 
+  /* 只做位移，不做淡入：任何动画被冻结的情况下内容都还是看得见的 */
   @keyframes rise {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { transform: translateY(10px); }
+    to { transform: translateY(0); }
   }
 
   @media (prefers-reduced-motion: reduce) {
