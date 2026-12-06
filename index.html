@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>内在天气 · 十六问的依恋小测</title>
+<meta name="description" content="十六句话，测你和「距离」的关系：焦虑与回避两条维度，四个象限，约三分钟。供娱乐与自我觉察。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1C1D'/%3E%3Cpath d='M32 10a22 22 0 0 0 0 44z' fill='%236FB3A8'/%3E%3Cpath d='M32 10a22 22 0 0 1 0 44z' fill='%23A79BC6'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23E8E2D4' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap">
+<style>
+  :root {
+    --bg: #0F1C1D;
+    --bg-soft: #14262a;
+    --line: rgba(232, 226, 212, .16);
+    --line-strong: rgba(232, 226, 212, .3);
+    --text: #E8E2D4;
+    --muted: #8FA3A0;
+    --tide: #6FB3A8;
+    --mist: #A79BC6;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: .02em;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px env(safe-area-inset-bottom);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 纸张颗粒：给暗底一点织物质感，不抢内容 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main {
+    width: 100%;
+    max-width: 660px;
+    padding: 76px 0 56px;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+  }
+
+  /* ===== 视图切换 ===== */
+  .view { display: none; }
+  .view.is-active { display: block; animation: rise .5s cubic-bezier(.2, .7, .3, 1) both; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .view.is-active { animation: none; }
+  }
+
+  /* ===== 首屏 ===== */
+  .mark {
+    display: block;
+    width: 46px;
+    height: 46px;
+    margin: 0 0 30px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .34em;
+    color: var(--muted);
+    margin: 0 0 26px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 9vw, 60px);
+    font-weight: 600;
+    letter-spacing: .12em;
+    line-height: 1.3;
+    margin: 0 0 8px;
+  }
+
+  .hero-sub {
+    font-size: clamp(14px, 3.6vw, 16px);
+    color: var(--muted);
+    letter-spacing: .16em;
+    margin: 0 0 40px;
+  }
+
+  .lede p {
+    margin: 0 0 18px;
+    font-size: 16px;
+    max-width: 32em;
+  }
+
+  .lede p:last-child { margin-bottom: 0; }
+
+  .rule {
+    height: 1px;
+    background: var(--line);
+    margin: 38px 0;
+    border: 0;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .08em;
+    margin: 0 0 34px;
+  }
+
+  .meta span { display: inline-flex; align-items: center; gap: 8px; }
+
+  .dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--muted);
+    flex: none;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: .16em;
+    padding: 15px 34px;
+    min-height: 52px;
+    cursor: pointer;
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+  }
+
+  .btn:hover { background: rgba(232, 226, 212, .07); border-color: var(--text); }
+  .btn:active { background: rgba(232, 226, 212, .12); }
+  .btn:focus-visible { outline: 2px solid var(--tide); outline-offset: 3px; }
+
+  .btn-primary {
+    background: var(--text);
+    color: #10201F;
+    border-color: var(--text);
+    font-weight: 600;
+  }
+
+  .btn-primary:hover { background: #fff; border-color: #fff; }
+
+  .btn-ghost {
+    border: 0;
+    padding: 8px 0;
+    min-height: 0;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-decoration: underline;
+    text-decoration-color: rgba(143, 163, 160, .4);
+    text-underline-offset: 6px;
+  }
+
+  .btn-ghost:hover { color: var(--text); background: none; }
+
+  .note {
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--muted);
+    letter-spacing: .04em;
+    margin-top: 44px;
+    max-width: 34em;
+  }
+
+  /* ===== 答题页 ===== */
+  .qhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 12px;
+    letter-spacing: .24em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .bar {
+    height: 1px;
+    background: var(--line);
+    position: relative;
+    margin-bottom: 54px;
+  }
+
+  .bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: var(--tide);
+    transition: width .35s cubic-bezier(.2, .7, .3, 1);
+  }
+
+  .qtext {
+    font-size: clamp(22px, 5.6vw, 28px);
+    font-weight: 400;
+    line-height: 1.72;
+    letter-spacing: .03em;
+    margin: 0 0 40px;
+    min-height: 3.4em;
+    text-wrap: pretty;
+  }
+
+  .qnum {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .3em;
+    margin-bottom: 16px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .opt {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    text-align: left;
+    padding: 15px 4px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    min-height: 54px;
+    transition: background-color .2s ease, color .2s ease, padding-left .2s ease;
+  }
+
+  .opt:hover { background: rgba(232, 226, 212, .05); padding-left: 10px; }
+  .opt:focus-visible { outline: 2px solid var(--tide); outline-offset: -2px; }
+
+  .opt-key {
+    font-size: 12px;
+    color: var(--muted);
+    width: 1.2em;
+    flex: none;
+    letter-spacing: .1em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .opt-mark {
+    margin-left: auto;
+    width: 15px; height: 15px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    flex: none;
+    transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+
+  .opt[aria-pressed="true"] { background: rgba(111, 179, 168, .1); }
+  .opt[aria-pressed="true"] .opt-mark {
+    border-color: var(--tide);
+    background: var(--tide);
+    box-shadow: 0 0 0 3px rgba(111, 179, 168, .18);
+  }
+
+  .qfoot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    min-height: 40px;
+  }
+
+  .hint-key { font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+
+  /* ===== 结果页 ===== */
+  .result-head {
+    font-size: 12px;
+    letter-spacing: .32em;
+    color: var(--muted);
+    margin: 0 0 20px;
+  }
+
+  .type-name {
+    font-size: clamp(30px, 7.4vw, 42px);
+    font-weight: 600;
+    letter-spacing: .1em;
+    line-height: 1.4;
+    margin: 0 0 10px;
+  }
+
+  .type-sub {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: .14em;
+    margin: 0 0 34px;
+  }
+
+  .flavor {
+    font-size: 16px;
+    line-height: 2;
+    margin: 0 0 44px;
+    max-width: 32em;
+    text-wrap: pretty;
+  }
+
+  .scores { display: flex; flex-direction: column; gap: 22px; margin-bottom: 44px; }
+
+  .score-row { display: block; }
+
+  .score-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 14px;
+    letter-spacing: .1em;
+    margin-bottom: 9px;
+  }
+
+  .score-top b { font-weight: 600; font-size: 15px; }
+  .score-num { color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+  .score-num em { font-style: normal; color: var(--text); font-size: 17px; }
+
+  .score-track {
+    height: 3px;
+    background: var(--line);
+    position: relative;
+  }
+
+  .score-fill {
+    position: absolute; inset: 0 auto 0 0; width: 0;
+    transition: width .8s cubic-bezier(.2, .7, .3, 1);
+  }
+
+  .score-fill.tide { background: var(--tide); }
+  .score-fill.mist { background: var(--mist); }
+
+  .score-track::after {
+    content: "";
+    position: absolute;
+    left: 60%; top: -4px;
+    width: 1px; height: 11px;
+    background: var(--line-strong);
+  }
+
+  .score-cap { font-size: 13px; color: var(--muted); margin-top: 8px; letter-spacing: .04em; }
+
+  .map {
+    border: 1px solid var(--line);
+    padding: 22px 22px 18px;
+    margin-bottom: 44px;
+  }
+
+  .map svg { display: block; width: 100%; height: auto; max-width: 420px; margin: 0 auto; }
+
+  .map-cap {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  .advice h2 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+
+  .advice p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: #CFC9BC;
+    max-width: 32em;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translate(-50%, 14px);
+    background: var(--text);
+    color: #10201F;
+    font-size: 13px;
+    letter-spacing: .1em;
+    padding: 11px 22px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    z-index: 9;
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer {
+    width: 100%;
+    max-width: 660px;
+    padding: 26px 0 34px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: rgba(143, 163, 160, .75);
+    letter-spacing: .1em;
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 430px) {
+    main { padding-top: 52px; }
+    .bar { margin-bottom: 40px; }
+    .qtext { margin-bottom: 32px; }
+    .btn { width: 100%; }
+    .actions .btn { width: auto; }
+  }
+
+  /* 触屏设备不显示键盘提示 */
+  @media (hover: none) and (pointer: coarse) {
+    .hint-key { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- ===== 视图：开场 ===== -->
+  <section class="view is-active" id="view-intro">
+    <svg class="mark" viewBox="0 0 60 60" aria-hidden="true">
+      <path d="M30 4a26 26 0 0 0 0 52z" fill="#6FB3A8" fill-opacity=".85"/>
+      <path d="M30 4a26 26 0 0 1 0 52z" fill="#A79BC6" fill-opacity=".85"/>
+      <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(232,226,212,.35)" stroke-width="1"/>
+    </svg>
+    <p class="eyebrow">依恋 · 简易自测</p>
+    <h1>内在天气</h1>
+    <p class="hero-sub">十六句话，问你和「距离」的关系</p>
+
+    <div class="lede">
+      <p>人和人之间，总隔着一小段距离。</p>
+      <p>有人怕它变远，于是反复确认；有人怕它变近，于是悄悄后退。多数时候，我们两种都有一点，只是分量不同。</p>
+      <p>下面十六句，不必权衡，读完凭第一感觉就好——心里先亮起来的那一格，通常比想清楚的更准。</p>
+    </div>
+
+    <hr class="rule">
+
+    <div class="meta">
+      <span><i class="dot"></i>十六题</span>
+      <span><i class="dot"></i>约三分钟</span>
+      <span><i class="dot"></i>1 到 5 分，五档</span>
+    </div>
+
+    <button class="btn btn-primary" id="start" type="button">开始</button>
+
+    <p class="note">
+      本页是 16 题的简化娱乐版，改编自 ECR-R 依恋量表（原始量表 36 题）。两条维度各 8 题、各 40 分满分，
+      24 分为中立线。结果只作自我觉察与朋友间的玩笑，不作心理诊断，也不该被用来给谁贴标签。
+    </p>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section class="view" id="view-quiz">
+    <div class="qhead">
+      <span id="qcount">第 1 / 16</span>
+      <span>1 完全不同意 · 5 非常同意</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="prog"></div></div>
+
+    <h2 class="qtext" id="qtext" aria-live="polite"></h2>
+
+    <div class="options" id="options" role="group" aria-label="选择同意程度"></div>
+
+    <div class="qfoot">
+      <button class="btn btn-ghost" id="back" type="button">上一题</button>
+      <span class="hint-key">可按键盘 1 – 5</span>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section class="view" id="view-result">
+    <p class="result-head">你的内在天气</p>
+    <h2 class="type-name" id="r-name"></h2>
+    <p class="type-sub" id="r-sub"></p>
+
+    <p class="flavor" id="r-flavor"></p>
+
+    <div class="scores">
+      <div class="score-row">
+        <div class="score-top">
+          <b>焦虑 · 潮</b>
+          <span class="score-num"><em id="r-anx">0</em> / 40</span>
+        </div>
+        <div class="score-track"><div class="score-fill tide" id="r-anx-bar"></div></div>
+        <div class="score-cap" id="r-anx-cap"></div>
+      </div>
+      <div class="score-row">
+        <div class="score-top">
+          <b>回避 · 雾</b>
+          <span class="score-num"><em id="r-avo">0</em> / 40</span>
+        </div>
+        <div class="score-track"><div class="score-fill mist" id="r-avo-bar"></div></div>
+        <div class="score-cap" id="r-avo-cap"></div>
+      </div>
+    </div>
+
+    <div class="map">
+      <svg viewBox="0 0 300 222" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">焦虑与回避两条维度的象限位置</title>
+        <rect x="46" y="18" width="216" height="160" fill="none" stroke="rgba(232,226,212,.16)"/>
+        <line x1="154" y1="18" x2="154" y2="178" stroke="rgba(232,226,212,.2)" stroke-dasharray="3 4"/>
+        <line x1="46" y1="98" x2="262" y2="98" stroke="rgba(232,226,212,.2)" stroke-dasharray="3 4"/>
+
+        <text x="154" y="12" fill="#8FA3A0" font-size="9" letter-spacing="4" text-anchor="middle" font-family="serif">焦虑</text>
+        <text x="20" y="98" fill="#8FA3A0" font-size="9" letter-spacing="4" text-anchor="middle" font-family="serif" transform="rotate(-90 20 98)">回避</text>
+
+        <rect id="mapQuad" x="154" y="18" width="108" height="80" fill="rgba(232,226,212,.055)" stroke="none"/>
+
+        <text x="46" y="194" fill="rgba(143,163,160,.6)" font-size="8" letter-spacing="2" font-family="serif">低</text>
+        <text x="262" y="194" fill="rgba(143,163,160,.6)" font-size="8" letter-spacing="2" text-anchor="end" font-family="serif">高</text>
+        <text x="40" y="22" fill="rgba(143,163,160,.6)" font-size="8" letter-spacing="2" text-anchor="end" font-family="serif">高</text>
+        <text x="40" y="182" fill="rgba(143,163,160,.6)" font-size="8" letter-spacing="2" text-anchor="end" font-family="serif">低</text>
+
+        <circle id="mapDotHalo" cx="154" cy="98" r="13" fill="#6FB3A8" fill-opacity=".14"/>
+        <circle id="mapDot" cx="154" cy="98" r="4.5" fill="#6FB3A8" stroke="#0F1C1D" stroke-width="2"/>
+      </svg>
+      <p class="map-cap" id="mapCap"></p>
+    </div>
+
+    <div class="advice">
+      <h2>再读一句</h2>
+      <p id="r-advice-1"></p>
+      <p id="r-advice-2"></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="copy" type="button">复制结果</button>
+      <button class="btn btn-ghost" id="again" type="button">重新测一次</button>
+    </div>
+
+    <p class="note" id="r-note"></p>
+  </section>
+</main>
+
+<footer>内在天气 · 十六问的依恋小测 &nbsp;|&nbsp; 仅供娱乐与自我觉察</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // 1–8 计焦虑，9–16 计回避。每题 1–5 分，单项满分 40。
+  var QUESTIONS = [
+    { d: "anx", t: "我偶尔会想，那些说会留下的人，最后是不是也会走。" },
+    { d: "anx", t: "消息发出去没有回音的那段时间，我心里会自动上演很多个版本。" },
+    { d: "anx", t: "我常怀疑，对方对我的在意，其实比我以为的要轻一些。" },
+    { d: "anx", t: "关系里只要有一点降温，我心里就像被抽走了一块地板。" },
+    { d: "anx", t: "我要的不多，只是一句确定的「你在我这里」。" },
+    { d: "anx", t: "熟悉的人忽然退远一步，我会很久都站不回原来的位置。" },
+    { d: "anx", t: "开口之前，我常先把话咽回去，怕自己显得太贪心。" },
+    { d: "anx", t: "如果我把真实的自己摊开，我怕对方会因此转身。" },
+
+    { d: "avo", t: "很深的话，我通常留在自己这里，说出口总觉得太亮。" },
+    { d: "avo", t: "有人想再靠近一点时，我的第一反应是往后退半步。" },
+    { d: "avo", t: "能自己扛的事，我不太愿意开口让别人分担。" },
+    { d: "avo", t: "太近的距离，会让我有点无处安放。" },
+    { d: "avo", t: "我不太喜欢两个人把日子过成同一件事。" },
+    { d: "avo", t: "再要紧的事，我也更习惯一个人处理完。" },
+    { d: "avo", t: "我不太愿意让人看见我撑不住的那一面。" },
+    { d: "avo", t: "就算关系再好，我也需要一块只属于自己的地方。" }
+  ];
+
+  var SCALE = ["完全不同意", "比较不同意", "说不清", "比较同意", "非常同意"];
+
+  var TYPES = {
+    calm: {
+      name: "晴",
+      sub: "安定倾向",
+      flavor: "你大概属于那种，能在靠近里保持呼吸的人。相信对方不会轻易走，也不至于怕把门打开。" +
+              "这不等于没有风浪，只是风浪来的时候，你知道自己站在哪里。"
+    },
+    tide: {
+      name: "涨潮",
+      sub: "焦虑倾向",
+      flavor: "你并不缺爱，只是总在确认爱还在不在。一句回复、一次沉默，都可能在你心里涨成一片海。" +
+              "渴望被确认从来不是错，只是那份确认，很难从别人那里一次拿够。"
+    },
+    mist: {
+      name: "起雾",
+      sub: "回避倾向",
+      flavor: "你习惯自己解决，习惯把门虚掩着。不是不在意，是太近会让人发慌。" +
+              "你留给自己的那块地方很珍贵，只是偶尔，也值得让人进来坐一会儿。"
+    },
+    far: {
+      name: "既近又远",
+      sub: "恐惧-回避倾向",
+      flavor: "你想靠近，也想逃开。有人走近时你先紧张，退开之后又觉得空。" +
+              "这不算矛盾，只是两套本能同时在跑——一套喊「别走」，一套喊「别过来」。"
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = { index: 0, answers: new Array(QUESTIONS.length).fill(0) };
+
+  // ===== 视图 =====
+  function show(viewId) {
+    ["view-intro", "view-quiz", "view-result"].forEach(function (v) {
+      $(v).classList.toggle("is-active", v === viewId);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  // ===== 答题 =====
+  var optionsBox = $("options");
+
+  function buildOptions() {
+    optionsBox.innerHTML = "";
+    SCALE.forEach(function (label, i) {
+      var value = i + 1;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.setAttribute("aria-pressed", "false");
+      btn.dataset.value = String(value);
+      btn.innerHTML = '<span class="opt-key">' + value + '</span><span>' + label + '</span><span class="opt-mark"></span>';
+      btn.addEventListener("click", function () { choose(value); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[state.index];
+    $("qcount").textContent = "第 " + (state.index + 1) + " / " + QUESTIONS.length;
+    $("qtext").innerHTML = '<span class="qnum">' + String(state.index + 1).padStart(2, "0") + '</span>' + q.t;
+
+    var answered = state.answers.filter(function (v) { return v > 0; }).length;
+    $("prog").style.width = (answered / QUESTIONS.length * 100) + "%";
+
+    var current = state.answers[state.index];
+    Array.prototype.forEach.call(optionsBox.children, function (btn) {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.value) === current ? "true" : "false");
+    });
+
+    $("back").style.visibility = state.index === 0 ? "hidden" : "visible";
+  }
+
+  var advancing = false;
+
+  function choose(value) {
+    if (advancing) return;
+    state.answers[state.index] = value;
+    renderQuestion();
+
+    if (state.index === QUESTIONS.length - 1) {
+      // 最后一题：留一点时间让选中状态被看见，再出结果
+      advancing = true;
+      setTimeout(function () { advancing = false; finish(); }, 320);
+    } else {
+      advancing = true;
+      setTimeout(function () {
+        advancing = false;
+        state.index += 1;
+        renderQuestion();
+      }, 240);
+    }
+  }
+
+  function back() {
+    if (state.index === 0) return;
+    state.index -= 1;
+    renderQuestion();
+  }
+
+  // ===== 结果 =====
+  function sum(from, to) {
+    var total = 0;
+    for (var i = from; i < to; i += 1) total += state.answers[i] || 0;
+    return total;
+  }
+
+  function level(score) {
+    if (score >= 32) return "很高";
+    if (score > 24) return "偏高";
+    if (score >= 17) return "偏低";
+    return "很低";
+  }
+
+  function finish() {
+    var anx = sum(0, 8);
+    var avo = sum(8, 16);
+    var highAnx = anx > 24;
+    var highAvo = avo > 24;
+
+    var key = highAnx && highAvo ? "far" : highAnx ? "tide" : highAvo ? "mist" : "calm";
+    var type = TYPES[key];
+
+    $("r-name").textContent = type.name;
+    $("r-sub").textContent = type.sub;
+    $("r-flavor").textContent = type.flavor;
+
+    $("r-anx").textContent = anx;
+    $("r-avo").textContent = avo;
+    $("r-anx-cap").textContent = "焦虑" + level(anx) + " · 对「被抛弃、不够被爱」" + (highAnx ? "比较敏感" : "相对不那么敏感");
+    $("r-avo-cap").textContent = "回避" + level(avo) + " · 对「过度亲密、依赖」" + (highAvo ? "比较敏感" : "相对不那么敏感");
+
+    $("r-advice-1").textContent = highAnx
+      ? "潮水涨起来的时候，别急着让对方证明什么。可以先问自己一句：我现在害怕的，是这件事本身，还是那种熟悉的、快要被留下的感觉。"
+      : "你不太会因为一句迟到的回复而失重。这份稳，是关系里很贵的东西——偶尔也可以主动说一句想念，让别人知道自己被需要。";
+
+    $("r-advice-2").textContent = highAvo
+      ? "把门虚掩着，不代表门是锁着的。试着在一件很小的事上向人开口——不是求救，只是让对方有机会在场。"
+      : "你不太怕靠近，也愿意让人进来。留意的是：在照顾关系的同时，别把自己的那间屋子彻底让出去。";
+
+    // 象限图：横轴回避（46→262），纵轴焦虑（178→18）
+    var x = 46 + (avo / 40) * 216;
+    var y = 178 - (anx / 40) * 160;
+
+    // 高亮落在哪个象限
+    var quad = $("mapQuad");
+    quad.setAttribute("x", highAvo ? "154" : "46");
+    quad.setAttribute("width", "108");
+    quad.setAttribute("y", highAnx ? "18" : "98");
+    quad.setAttribute("height", "80");
+    $("mapDot").setAttribute("cx", x.toFixed(1));
+    $("mapDot").setAttribute("cy", y.toFixed(1));
+    $("mapDotHalo").setAttribute("cx", x.toFixed(1));
+    $("mapDotHalo").setAttribute("cy", y.toFixed(1));
+    $("mapDot").setAttribute("fill", highAnx ? "#6FB3A8" : highAvo ? "#A79BC6" : "#D9CFA8");
+    $("mapDotHalo").setAttribute("fill", highAnx ? "#6FB3A8" : highAvo ? "#A79BC6" : "#D9CFA8");
+    $("mapCap").textContent = "横轴 回避 " + avo + " · 纵轴 焦虑 " + anx + " · 虚线为 24 分中立线";
+
+    $("r-note").textContent = "两条维度各 8 题、各 40 分，24 分（8 题 × 中点 3）为中立线，用来划分高低。同一份答案隔一段时间再测，分数常有浮动，那很正常。";
+
+    // 进度条动画：先归零再长出，避免瞬间跳满
+    $("r-anx-bar").style.width = "0";
+    $("r-avo-bar").style.width = "0";
+    show("view-result");
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        $("r-anx-bar").style.width = (anx / 40 * 100) + "%";
+        $("r-avo-bar").style.width = (avo / 40 * 100) + "%";
+      }, 90);
+    });
+
+    window.__resultText = "内在天气 · 依恋小测\n焦虑 " + anx + "/40 · 回避 " + avo + "/40\n" +
+      "我是「" + type.name + "」（" + type.sub + "）\n" + location.href;
+  }
+
+  // ===== 复制 =====
+  var toastTimer = null;
+
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1900);
+  }
+
+  function copyResult() {
+    var text = window.__resultText || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { toast("已复制，去黏给朋友"); },
+        function () { fallbackCopy(text); }
+      );
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      toast("已复制，去黏给朋友");
+    } catch (e) {
+      toast("复制失败，手动选一下吧");
+    }
+    document.body.removeChild(ta);
+  }
+
+  // ===== 重置 =====
+  function reset() {
+    state.index = 0;
+    state.answers = new Array(QUESTIONS.length).fill(0);
+    window.__resultText = "";
+    renderQuestion();
+    show("view-quiz");
+  }
+
+  // ===== 事件 =====
+  $("start").addEventListener("click", function () {
+    renderQuestion();
+    show("view-quiz");
+  });
+  $("back").addEventListener("click", back);
+  $("copy").addEventListener("click", copyResult);
+  $("again").addEventListener("click", reset);
+
+  document.addEventListener("keydown", function (e) {
+    if (!$("view-quiz").classList.contains("is-active")) return;
+    if (e.key >= "1" && e.key <= "5") {
+      e.preventDefault();
+      choose(Number(e.key));
+    } else if (e.key === "ArrowLeft" || e.key === "Backspace") {
+      e.preventDefault();
+      back();
+    }
+  });
+
+  buildOptions();
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
